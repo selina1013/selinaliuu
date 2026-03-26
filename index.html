@@ -755,13 +755,6 @@ body {
 .wp-img:first-child { grid-column: span 2; aspect-ratio: 16/9; }
 .wp-imgs.portrait .wp-img:first-child { grid-column: span 1 !important; aspect-ratio: 3/4 !important; }
 
-@media (max-width: 760px) {
-  .wp-nav { margin: 10px; padding: 10px 14px; }
-  .wp-body { padding: 86px 20px 80px; }
-  .wp-meta { grid-template-columns: 1fr; gap: 24px; }
-  .wp-imgs { grid-template-columns: 1fr; }
-  .wp-img:first-child { grid-column: span 1; aspect-ratio: 4/3; }
-}
 
 
 /* ── FOOTER / LET'S TALK ── */
@@ -864,10 +857,6 @@ body {
   text-decoration: none;
 }
 .footer-bottom p { font-size: 12px; color: var(--soft); }
-@media (max-width: 760px) {
-  .footer-top { grid-template-columns: 1fr; }
-  .footer-talk { font-size: clamp(40px, 12vw, 72px); }
-}
 
 
 /* ── SELINA NAME RAINBOW FLOW ── */
@@ -1002,24 +991,192 @@ body {
 }
 .fade-in.visible { opacity: 1; transform: translateY(0); }
 
+
+
 @media (max-width: 760px) {
+  /* PAGE */
   .page { padding: 0 20px; }
   .site-footer { padding: 0 20px; }
+
+  /* NAV */
   .hero-nav { padding: 8px 10px; width: calc(100% - 24px); }
-  .work-mosaic { margin-left: -20px; margin-right: -20px; }
-  .hero-nav-links { display: none; }
-  .hero-body { padding: 0 20px 32px; }
-  .hero-big-name { font-size: clamp(60px, 14vw, 100px); margin-bottom: 20px; }
-  .hero-bottom-row { grid-template-columns: 1fr; gap: 12px; }
-  .hero-photo-wrap { width: clamp(130px, 30vw, 180px); right: 20px; bottom: 40px; }
-  .hero-photo-year { right: 20px; }
-  .hero-body { padding-right: calc(clamp(90px, 22vw, 130px) + 36px); }
+  .hero-nav-links { display: flex; }
+  .hero-nav-links a { font-size: 11px; padding: 5px 8px; }
+  .hero-nav-cta { font-size: 11px; padding: 5px 8px; }
+
+  /* HERO */
+  .hero-body {
+    padding: 0 20px 48px;
+    padding-right: 20px;
+    justify-content: flex-end;
+  }
+
+  /* 照片：螢幕寬 2/3，在最上方 */
+  .hero-photo-wrap {
+    width: 66vw;
+    height: 66vw;
+    right: unset;
+    left: 20px;
+    bottom: 310px;
+  }
+
+  /* Integrated Designer：照片下方、Selina 上方 */
+  .hero-year-tag {
+    right: unset;
+    left: 20px;
+    bottom: 230px;
+    width: auto;
+    font-size: 12px;
+  }
+
+  /* Selina 大字 */
+  .hero-big-name {
+    font-size: clamp(52px, 14vw, 80px);
+    margin-bottom: 8px;
+  }
+
+  /* Scroll Down + 簡介：單欄 */
+ .hero-bottom-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 0;
+}
+.hero-bottom-row > div {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+.hero-intro-label {
+  margin-left: 0;
+}
+.hero-intro-text {
+  margin-left: 0;
+  max-width: 100%;
+}
+
+
+  /* WORKS */
+  .work-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 160px;
+    margin-left: -20px;
+    margin-right: -20px;
+  }
+  .work-tile.tall,
+  .work-tile.wide,
+  .work-tile.large {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+  }
+
+  /* ABOUT */
   .about-cols { grid-template-columns: 1fr; }
   .about-col-divider { display: none; }
+  .about-col { padding: 24px 0; }
   .resume-entry { grid-template-columns: 1fr; gap: 4px 0; }
-  .work-card { grid-template-columns: 1fr; }
+  .about-profile { flex-direction: column; gap: 20px; }
+.about-profile-role {
+  font-size: 13px;
+}
+.about-profile-location {
+  font-size: 12px;
+}
+.about-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.about-skill-tag {
+  font-size: 11px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+.about-profile {
+  padding-left: 0;
+  margin-left: 0;
+}
+.about-profile-text {
+  margin-left: 0;
+  padding-left: 0;
+}
+.about-profile-photo {
+  margin-left: 0;
+}
+  /* 作品內頁 */
+  .wp-body { padding: 24px 20px 60px; }
+  .wp-meta { grid-template-columns: 1fr; gap: 16px; }
+  .wp-imgs { grid-template-columns: 1fr; }
+
+  /* FOOTER */
   .footer-top { grid-template-columns: 1fr; }
   .footer-talk { font-size: clamp(40px, 12vw, 72px); }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .page {
+    padding: 0 32px;
+  }
+
+  /* Hero */
+  .hero-body {
+    padding: 0 32px 40px;
+    padding-right: calc(clamp(160px, 18vw, 220px) + 80px);
+  }
+  .hero-photo-wrap {
+    right: 60px;
+    width: clamp(160px, 18vw, 220px);
+  }
+  .hero-big-name {
+    font-size: clamp(64px, 11vw, 110px);
+  }
+
+  /* Works → 2欄 */
+  .work-mosaic {
+    grid-template-columns: repeat(3, 1fr);
+    margin-left: -32px;
+    margin-right: -32px;
+  }
+
+  /* About → 單欄 */
+  .about-cols {
+    grid-template-columns: 1fr;
+  }
+  .about-col-divider {
+    display: none;
+  }
+  .about-col {
+    padding: 28px 32px;
+  }
+
+  /* 作品頁 */
+  .wp-imgs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wp-body {
+    padding: 32px 32px 60px;
+  }
+
+}
+@media (min-width: 1025px) and (max-width: 1280px) {
+
+  .page {
+    padding: 0 40px;
+  }
+
+  .hero-big-name {
+    font-size: clamp(72px, 10vw, 130px);
+  }
+
+  .work-mosaic {
+    grid-template-columns: repeat(4, 1fr);
+    margin-left: -40px;
+    margin-right: -40px;
+  }
+
+  .about-cols {
+    grid-template-columns: 1fr 1px 1fr;
+  }
+
 }
 </style>
 </head>
@@ -1286,12 +1443,7 @@ body {
   <!-- Sticky nav — matches hero style -->
   <nav class="wp-nav">
     <div class="wp-nav-left">
-      <button class="wp-back" onclick="closeWork()">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Back
-      </button>
+    
       <a class="wp-nav-logo" onclick="closeWork()" style="cursor:pointer">Selina</a>
     </div>
     <ul class="wp-nav-links">
@@ -1530,7 +1682,7 @@ body {
       tag: 'Brand Design / Post Design',
       tools: ['Figma', 'Adobe'],
       year: 'Year 2023',
-      cover: './sushiro/1-9.JPG',
+      cover: './sushiro/1-9.png',
       desc: 'Sushiro is a sushi restaurant that is famous in Asia. I am someone who loves Sushiro very much. While using their app, I noticed that it had several inconveniences. For example, their number card system is not intuitive. Therefore, I tried to redesign it and added some new features to the app.',
       images: 7,
      imgSrcs: [
@@ -1542,7 +1694,7 @@ body {
   './sushiro/1-6.jpg',
   './sushiro/1-7.jpg',
 ],
-     cover: './sushiro/1-9.JPG',},
+     cover: './sushiro/1-9.png',},
     {
       title: 'Verdo',
       tag: 'UIUX Design / Brand Design',
@@ -1771,6 +1923,7 @@ body {
     page.scrollTop = 0;
     document.body.classList.add('work-page-open');
     document.body.style.overflow = 'hidden';
+    history.pushState({ workOpen: true, workIndex: i }, '', '#work-' + i);
   }
 
   function closeWork() {
@@ -1782,9 +1935,20 @@ body {
 
   // Close on Escape
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeWork();
-  });
-
+  if (e.key === 'Escape') {
+    if (document.getElementById('work-page').classList.contains('open')) {
+      history.back();
+    }
+  }
+});
+window.addEventListener('popstate', e => {
+  const page = document.getElementById('work-page');
+  if (page.classList.contains('open')) {
+    closeWork();
+  } else if (e.state && e.state.workOpen) {
+    openWork(e.state.workIndex);
+  }
+});
   // ── Smooth scroll for nav links ──
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
@@ -1797,6 +1961,32 @@ body {
       }
     });
   });
+document.addEventListener("click", function (e) {
+  const project = e.target.closest(".project");
+
+  if (project) {
+    const id = project.dataset.id;
+    openProject(id);
+  }
+});
+// 手機版強制讓所有 work-tile 變成單格
+function resetTilesForMobile() {
+  if (window.innerWidth <= 760) {
+    document.querySelectorAll('.work-tile').forEach(tile => {
+      tile.style.gridColumn = 'span 1';
+      tile.style.gridRow = 'span 1';
+    });
+  } else {
+    // 桌機版還原（讓 inline style 原本的值生效）
+    document.querySelectorAll('.work-tile').forEach(tile => {
+      tile.style.gridColumn = '';
+      tile.style.gridRow = '';
+    });
+  }
+}
+
+resetTilesForMobile();
+window.addEventListener('resize', resetTilesForMobile);
 </script>
 </body>
 </html>
